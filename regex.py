@@ -327,7 +327,7 @@ cards_info = {
     },
     'REDENCION': {
         'sticker_id': 'CAACAgQAAxkBAAN8aKNNW1NgCmmengc_oysoGzHctQMAAkobAAJYYyFR9EPC1HyCdvU2BA',
-        'regex': re.compile(r'redenci[oó]n|redimirse|pecado', re.IGNORECASE)
+        'regex': re.compile(r'redenci[oó]n|redimir[ms]e|pecado', re.IGNORECASE)
     },
 }
 
