@@ -318,11 +318,11 @@ cards_info = {
         'regex': re.compile(r'fly expansion|big bang|siempre ha habido fly', re.IGNORECASE)
     },
     'DONACION': {
-        'sticker_id': 'CAACAgQAAxkBAANyaKM9latbcMQyQDvssHQahiGsucAAAgsXAAJX4RhR2QIxZZ4vKyU2BA',
+        'sticker_id': 'CAACAgQAAxkBAAN2aKNKJWPqlUxjiD-A2JRIEMzQC5MAAsgaAAK7TRhReo8VEMPLJVQ2BA',
         'regex': re.compile(r'donaci[oó]n|donaciones|donar|soborno|sobornar', re.IGNORECASE)
     },
     'SALTAR_ANIMACIONES': {
-        'sticker_id': 'CAACAgQAAxkBAAN0aKNG5JQAAcGeRxhSrGWgAycnWlaiAAKIGQAC11oZUdV9PX2frS-5NgQ',
+        'sticker_id': 'CAACAgQAAxkBAAN4aKNKLSKtG3dUq63MmITnqTrQAeMAApcYAAKsRxhRg54puJXkpAABNgQ',
         'regex': re.compile(r'saltar|animaci[oó]n|animaciones', re.IGNORECASE)
     },
 }
