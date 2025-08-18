@@ -317,6 +317,10 @@ cards_info = {
         "sticker_id": "CAACAgQAAxkBAANwaInEud2R5rU0AurYNXZwjF7dnVoAAjQaAAK1JElQInPgKixemBc2BA",
         "regex": re.compile(r'fly expansion|big bang|siempre ha habido fly', re.IGNORECASE)
     },
+    "DONACION": {
+        "sticker_id": "CAACAgQAAxkBAANyaKM9latbcMQyQDvssHQahiGsucAAAgsXAAJX4RhR2QIxZZ4vKyU2BA",
+        "regex": re.compile(r'donaci[oó]n|donar|soborno|sobornar', re.IGNORECASE)
+    },
 }
 
 all_cards_regex_text = "|".join(

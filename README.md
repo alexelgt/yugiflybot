@@ -5,7 +5,14 @@
 
 _Note: this bot is intended to be used in groups which its main language is Spanish._
 
-Yu-Gi-Fly Bot is an atrocity created as a joke. The bot sends stickers from [this pack](https://t.me/addstickers/istickerb751e86df2854b72b6109e9949fa2af9_by_istickeri19_bot) whenever it detects an excuse normally used by spoofers (Pokémon GO cheaters) to justify why they spoof.
+Yu-Gi-Fly Bot is an atrocity created as a joke. The bot sends stickers from the following packs whenever it detects an excuse normally used by spoofers (Pokémon GO cheaters) to justify why they spoof:
+
+- [Original pack](https://t.me/addstickers/istickerb751e86df2854b72b6109e9949fa2af9_by_istickeri19_bot)
+- [New pack](https://t.me/addstickers/YuGiFlyBotStickers)
+
+Stickers from the new pack are done using this website:
+
+https://duelingnexus.com/yugioh-card-maker/
 
 **The bot does NOT have any kind of configuration.**
 
