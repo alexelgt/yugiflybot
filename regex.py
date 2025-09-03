@@ -333,6 +333,10 @@ cards_info = {
         'sticker_id': 'CAACAgQAAxkBAAN-aLhs1yzyvUaNqsDmsu6iAwZEvisAAm0aAAJuAsBRFoJr95yMrNU2BA',
         'regex': re.compile(r'liquid (gl)?ass|beta|ios 26', re.IGNORECASE)
     },
+    'EMBAJADORES_ANONIMOS': {
+        'sticker_id': 'CAACAgQAAxkBAAOAaLhy7DbK0OjuqoI3vQVoI1JP_10AAj4aAALhPcFRD-iUQodIQEY2BA',
+        'regex': re.compile(r'embajador', re.IGNORECASE)
+    },
 }
 
 all_cards_regex_text = '|'.join(
