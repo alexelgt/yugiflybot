@@ -329,6 +329,10 @@ cards_info = {
         'sticker_id': 'CAACAgQAAxkBAAN8aKNNW1NgCmmengc_oysoGzHctQMAAkobAAJYYyFR9EPC1HyCdvU2BA',
         'regex': re.compile(r'redenci[oó]n|redimir[ms]e|pecado', re.IGNORECASE)
     },
+    'LIQUID_ASS': {
+        'sticker_id': 'CAACAgQAAxkBAAN-aLhs1yzyvUaNqsDmsu6iAwZEvisAAm0aAAJuAsBRFoJr95yMrNU2BA',
+        'regex': re.compile(r'liquid (gl)?ass|beta|ios 26', re.IGNORECASE)
+    },
 }
 
 all_cards_regex_text = '|'.join(
