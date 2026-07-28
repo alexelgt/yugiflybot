@@ -1,5 +1,5 @@
 # Bots Common Code
-# Copyright (C) 2025 Alexelgt
+# Copyright (C) 2026 Alexelgt
 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -15,20 +15,14 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import asyncio
-
 import contextlib
-
 from collections.abc import Coroutine
-
 from typing import Any, Callable, Optional, Union
 
-from telegram.ext import AIORateLimiter
-
-from telegram._utils.types import JSONDict
-
-from telegram.error import RetryAfter
-
 from telegram._utils.logging import get_logger
+from telegram._utils.types import JSONDict
+from telegram.error import RetryAfter
+from telegram.ext import AIORateLimiter
 
 _LOGGER = get_logger(__name__ + "._aioratelimiter", class_name="CustomAIORateLimiter")
 
@@ -85,12 +79,17 @@ class CustomAIORateLimiter(AIORateLimiter):
             except RetryAfter as exc:
                 if i == max_retries:
                     _LOGGER.exception(
-                        "Rate limit hit in chat_id %d after maximum of %d retries", chat_id, max_retries, exc_info=exc
+                        "Rate limit hit in chat_id %d after maximum of %d retries",
+                        chat_id,
+                        max_retries,
+                        exc_info=exc,
                     )
                     raise
 
                 sleep = exc._retry_after.total_seconds() + 0.1  # pylint: disable=protected-access
-                _LOGGER.info("Rate limit hit in chat_id %d. Retrying after %f seconds", chat_id, sleep)
+                _LOGGER.info(
+                    "Rate limit hit in chat_id %d. Retrying after %f seconds", chat_id, sleep
+                )
                 # Make sure we don't allow other requests to be processed
                 # self._retry_after_event.clear()
                 await asyncio.sleep(sleep)

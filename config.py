@@ -1,5 +1,5 @@
 # Yu-Gi-Fly Bot Telegram Bot
-# Copyright (C) 2025 Alexelgt
+# Copyright (C) 2026 Alexelgt
 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -14,8 +14,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import os
 import configparser
+import os
 
 # === Paths === #
 BOT_FOLDER = os.path.dirname(__file__) + "/"

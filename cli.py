@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 
 # Yu-Gi-Fly Bot Telegram Bot
-# Copyright (C) 2025 Alexelgt
+# Copyright (C) 2026 Alexelgt
 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -18,28 +18,60 @@
 
 from telegram.ext import Application, MessageHandler, filters
 
-from yugiflybot import handleusermessage, config
-
+from yugiflybot import config, handleusermessage
 from yugiflybot.classes import CustomAIORateLimiter
-
-from yugiflybot.regex import FLY_GROUPS_REGEX, CARDS_TEXT_REGEX, ANIMATION_PHOTOS_TEXT_REGEX
+from yugiflybot.regex import ANIMATION_PHOTOS_TEXT_REGEX, CARDS_TEXT_REGEX, FLY_GROUPS_REGEX
 
 # === Bot initial set up === #
-application = Application.builder().token(config.BOT_TOKEN).rate_limiter(
-    CustomAIORateLimiter(overall_max_rate=0, max_retries=1)).build()
+application = (
+    Application.builder()
+    .token(config.BOT_TOKEN)
+    .rate_limiter(CustomAIORateLimiter(overall_max_rate=0, max_retries=1))
+    .build()
+)
 
 # ==== Message handlers ==== #
-application.add_handler(MessageHandler(callback=handleusermessage.check_cards_text, filters=filters.TEXT & (filters.Regex(
-    CARDS_TEXT_REGEX) | filters.Regex(FLY_GROUPS_REGEX)) & filters.UpdateType.MESSAGE & filters.ChatType.GROUPS, block=False))
-
-application.add_handler(MessageHandler(callback=handleusermessage.check_animations_photos_text, filters=filters.TEXT & filters.Regex(
-    ANIMATION_PHOTOS_TEXT_REGEX) & filters.UpdateType.MESSAGE & filters.ChatType.GROUPS, block=False))
+application.add_handler(
+    MessageHandler(
+        callback=handleusermessage.check_cards_text,
+        filters=filters.TEXT
+        & (filters.Regex(CARDS_TEXT_REGEX) | filters.Regex(FLY_GROUPS_REGEX))
+        & filters.UpdateType.MESSAGE
+        & filters.ChatType.GROUPS,
+        block=False,
+    )
+)
 
 application.add_handler(
-    MessageHandler(callback=handleusermessage.sticker_info, filters=filters.Sticker.ALL & filters.ChatType.PRIVATE & filters.User(user_id=config.CREATOR_ID), block=False))
+    MessageHandler(
+        callback=handleusermessage.check_animations_photos_text,
+        filters=filters.TEXT
+        & filters.Regex(ANIMATION_PHOTOS_TEXT_REGEX)
+        & filters.UpdateType.MESSAGE
+        & filters.ChatType.GROUPS,
+        block=False,
+    )
+)
 
 application.add_handler(
-    MessageHandler(callback=handleusermessage.animation_info, filters=filters.ANIMATION & filters.ChatType.PRIVATE & filters.User(user_id=config.CREATOR_ID), block=False))
+    MessageHandler(
+        callback=handleusermessage.sticker_info,
+        filters=filters.Sticker.ALL
+        & filters.ChatType.PRIVATE
+        & filters.User(user_id=config.CREATOR_ID),
+        block=False,
+    )
+)
+
+application.add_handler(
+    MessageHandler(
+        callback=handleusermessage.animation_info,
+        filters=filters.ANIMATION
+        & filters.ChatType.PRIVATE
+        & filters.User(user_id=config.CREATOR_ID),
+        block=False,
+    )
+)
 # == Message handlers == #
 
 print("Bot started")
