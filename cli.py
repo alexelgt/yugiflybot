@@ -1,5 +1,3 @@
-#!/usr/bin/python3
-
 # Yu-Gi-Fly Bot Telegram Bot
 # Copyright (C) 2026 Alexelgt
 
