@@ -34,6 +34,7 @@ application = (
     .rate_limiter(CustomAIORateLimiter(overall_max_rate=0, max_retries=1))
     .request(aiohttp_request)
     .get_updates_request(aiohttp_request)
+    .concurrent_updates(True)
     .build()
 )
 
