@@ -14,45 +14,26 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import httpx
 from telegram.ext import Application, MessageHandler, filters
-from telegram.request import HTTPXRequest
 
 from yugiflybot import config, handleusermessage
 from yugiflybot.classes import CustomAIORateLimiter
 from yugiflybot.regex import ANIMATION_PHOTOS_TEXT_REGEX, CARDS_TEXT_REGEX, FLY_GROUPS_REGEX
 
 # === Bot initial set up === #
-request = HTTPXRequest(
-    connection_pool_size=64,
-    connect_timeout=20.0,
-    read_timeout=30.0,
-    write_timeout=30.0,
-    pool_timeout=10.0,
-    httpx_kwargs={
-        "limits": httpx.Limits(
-            max_connections=64,
-            max_keepalive_connections=16,
-            keepalive_expiry=5.0,
-        )
-    },
-)
-
-get_updates_request = HTTPXRequest(
-    connection_pool_size=8,
-    connect_timeout=20.0,
-    read_timeout=30.0,
-    write_timeout=30.0,
-    pool_timeout=10.0,
-)
-
 application = (
     Application.builder()
     .token(config.BOT_TOKEN)
     .rate_limiter(CustomAIORateLimiter(overall_max_rate=0, max_retries=1))
-    .request(request)
-    .get_updates_request(get_updates_request)
+    .connect_timeout(20)
+    .get_updates_connect_timeout(20)
+    .read_timeout(30)
+    .write_timeout(30)
+    .get_updates_read_timeout(30)
+    .get_updates_write_timeout(30)
+    .pool_timeout(5)
     .concurrent_updates(64)
+    .connection_pool_size(64)
     .build()
 )
 
