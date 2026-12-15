@@ -22,11 +22,7 @@ from yugiflybot import config
 from yugiflybot.support import extract
 
 
-async def delete_message(
-    chat_id: int,
-    message_id: int,
-    context: ContextTypes.DEFAULT_TYPE
-) -> bool:
+async def delete_message(chat_id: int, message_id: int, context: ContextTypes.DEFAULT_TYPE) -> bool:
     try:
         await context.bot.delete_message(chat_id=chat_id, message_id=message_id)
         return True
@@ -34,28 +30,33 @@ async def delete_message(
         return False
 
 
-async def delayed_delete_message_callback(
-    context: ContextTypes.DEFAULT_TYPE
-) -> None:
+async def delayed_delete_message_callback(context: ContextTypes.DEFAULT_TYPE) -> None:
     chat_id, message_id = context.job.data
 
     await delete_message(chat_id, message_id, context)
 
 
 def delayed_delete_message(
-    time: int,
-    chat_id: int,
-    message_id: int,
-    context: ContextTypes.DEFAULT_TYPE
+    time: int, chat_id: int, message_id: int, context: ContextTypes.DEFAULT_TYPE
 ) -> None:
     try:
         if time is not None:
-            context.job_queue.run_once(callback=delayed_delete_message_callback, when=time, data=[chat_id, message_id])
+            context.job_queue.run_once(
+                callback=delayed_delete_message_callback, when=time, data=[chat_id, message_id]
+            )
     except:
         pass
 
 
-async def send_text_message(update, context, output_text, output_buttons, deleteMessage=False, replyToMessage=False, delete_reply_after=None):
+async def send_text_message(
+    update,
+    context,
+    output_text,
+    output_buttons,
+    deleteMessage=False,
+    replyToMessage=False,
+    delete_reply_after=None,
+):
     try:
         chat_id, _, message = extract.extract_update_info(update)
 
@@ -65,28 +66,39 @@ async def send_text_message(update, context, output_text, output_buttons, delete
             else:
                 reply_to_message_id = None
 
-            message_sent = await context.bot.sendMessage(
+            message_sent = await context.bot.send_message(
                 chat_id=chat_id,
                 text=output_text,
                 reply_markup=output_buttons,
                 reply_to_message_id=reply_to_message_id,
                 allow_sending_without_reply=True,
                 parse_mode=ParseMode.HTML,
-                disable_web_page_preview=True)
+                disable_web_page_preview=True,
+            )
 
             if deleteMessage:
                 await delete_message(chat_id, message.message_id, context)
 
             if delete_reply_after is not None:
                 delayed_delete_message(
-                    delete_reply_after, chat_id, message_sent.message_id, context)
+                    delete_reply_after, chat_id, message_sent.message_id, context
+                )
             return message_sent
         return None
     except:
         pass
 
 
-async def send_photo_message(update, context, photo_name, output_text, output_buttons, deleteMessage=False, replyToMessage=False, delete_reply_after=None):
+async def send_photo_message(
+    update,
+    context,
+    photo_name,
+    output_text,
+    output_buttons,
+    deleteMessage=False,
+    replyToMessage=False,
+    delete_reply_after=None,
+):
     try:
         chat_id, _, message = extract.extract_update_info(update)
 
@@ -98,28 +110,32 @@ async def send_photo_message(update, context, photo_name, output_text, output_bu
             else:
                 reply_to_message_id = None
 
-            message_sent = await context.bot.sendPhoto(
+            message_sent = await context.bot.send_photo(
                 chat_id=chat_id,
                 photo=open(output_photo_path, "rb"),
                 caption=output_text,
                 reply_markup=output_buttons,
                 allow_sending_without_reply=True,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML,
+            )
 
             if deleteMessage:
                 await delete_message(chat_id, message.message_id, context)
 
             if delete_reply_after is not None:
                 delayed_delete_message(
-                    delete_reply_after, chat_id, message_sent.message_id, context)
+                    delete_reply_after, chat_id, message_sent.message_id, context
+                )
             return message_sent
         return None
     except:
         return None
 
 
-async def send_sticker_message(update, context, sticker_id, deleteMessage=False, replyToMessage=False, delete_reply_after=None):
+async def send_sticker_message(
+    update, context, sticker_id, deleteMessage=False, replyToMessage=False, delete_reply_after=None
+):
     try:
         chat_id, _, message = extract.extract_update_info(update)
 
@@ -133,21 +149,32 @@ async def send_sticker_message(update, context, sticker_id, deleteMessage=False,
                 chat_id=chat_id,
                 sticker=sticker_id,
                 allow_sending_without_reply=True,
-                reply_to_message_id=reply_to_message_id)
+                reply_to_message_id=reply_to_message_id,
+            )
 
             if deleteMessage:
                 await delete_message(chat_id, message.message_id, context)
 
             if delete_reply_after is not None:
                 delayed_delete_message(
-                    delete_reply_after, chat_id, message_sent.message_id, context)
+                    delete_reply_after, chat_id, message_sent.message_id, context
+                )
             return message_sent
         return None
     except:
         return None
 
 
-async def send_animation_message(update, context, animation_id, output_text, output_buttons, deleteMessage=False, replyToMessage=False, delete_reply_after=None):
+async def send_animation_message(
+    update,
+    context,
+    animation_id,
+    output_text,
+    output_buttons,
+    deleteMessage=False,
+    replyToMessage=False,
+    delete_reply_after=None,
+):
     try:
         chat_id, _, message = extract.extract_update_info(update)
 
@@ -164,14 +191,16 @@ async def send_animation_message(update, context, animation_id, output_text, out
                 reply_markup=output_buttons,
                 allow_sending_without_reply=True,
                 reply_to_message_id=reply_to_message_id,
-                parse_mode=ParseMode.HTML)
+                parse_mode=ParseMode.HTML,
+            )
 
             if deleteMessage:
                 await delete_message(chat_id, message.message_id, context)
 
             if delete_reply_after is not None:
                 delayed_delete_message(
-                    delete_reply_after, chat_id, message_sent.message_id, context)
+                    delete_reply_after, chat_id, message_sent.message_id, context
+                )
             return message_sent
         return None
     except:
