@@ -32,8 +32,8 @@ application = (
     .get_updates_read_timeout(30)
     .get_updates_write_timeout(30)
     .pool_timeout(5)
-    .concurrent_updates(64)
-    .connection_pool_size(64)
+    .concurrent_updates(256)
+    .connection_pool_size(256)
     .build()
 )
 
